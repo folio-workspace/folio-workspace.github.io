@@ -5,7 +5,7 @@
   // existing installs automatically, so they would inflate the number.
   const INSTALLER = /^Folio(?:Offline)?Setup-[\d.]+-x64(?:-\d+)?\.(?:exe|zip|bin)$/i;
   const PRIMARY = /^FolioSetup-[\d.]+-x64\.(?:exe|zip)$/i;
-  const CACHE_KEY = 'folio-releases-v2';
+  const CACHE_KEY = 'folio-releases-v3';
   const CACHE_MS = 60 * 60 * 1000;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = motion.matches;
