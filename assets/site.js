@@ -3,10 +3,10 @@
   const REPO = 'EugeneDenteh/folio-updates';
   // First-time installers only. Update packages (FolioUpdateSetup) are downloaded by
   // existing installs automatically, so they would inflate the number.
-  const INSTALLER = /^Folio(?:Offline)?Setup-[\d.]+-x64(?:-\d+)?\.(?:exe|zip|bin)$/i;
+  const INSTALLER = /^Folio(?:Offline)?Setup-[\d.]+-x64\.(?:exe|zip)$/i;
   const PRIMARY = /^FolioSetup-[\d.]+-x64\.(?:exe|zip)$/i;
-  const CACHE_KEY = 'folio-releases-v3';
-  const CACHE_MS = 60 * 60 * 1000;
+  const CACHE_KEY = 'folio-releases-v4';
+  const CACHE_MS = 60 * 1000;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = motion.matches;
   const motionListeners = new Set();
@@ -128,13 +128,9 @@
     }
     if (data.date) document.querySelectorAll('[data-date]').forEach(el => el.textContent = new Date(data.date).toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'}));
     if (data.installer) document.querySelectorAll('[data-download]').forEach(a => a.href = data.installer);
-    if (data.downloads > 0) {
+    if (Number.isSafeInteger(data.downloads) && data.downloads >= 0) {
       document.querySelectorAll('[data-count-wrap],[data-count-row]').forEach(el => el.hidden = false);
-      const targets = document.querySelectorAll('[data-count]');
-      if ('IntersectionObserver' in window && !reduced) {
-        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { countUp(e.target, data.downloads); io.unobserve(e.target); } }));
-        targets.forEach(el => { el.textContent = fmt(data.downloads); io.observe(el); });
-      } else targets.forEach(el => el.textContent = fmt(data.downloads));
+      document.querySelectorAll('[data-count]').forEach(el => { el.textContent = data.downloads.toLocaleString('en-US'); });
     }
   };
   const load = async () => {
@@ -151,11 +147,20 @@
     const downloads = published.reduce((sum, r) => sum + r.assets.filter(a => INSTALLER.test(a.name)).reduce((s, a) => s + a.download_count, 0), 0);
     return {version: latest?.tag_name?.replace(/^v/, '') || null, date: latest?.published_at || null, installer: installer?.browser_download_url || null, downloads, at: Date.now()};
   };
-  const cached = store.get(CACHE_KEY);
-  if (cached) apply(cached);
-  if (!cached || Date.now() - cached.at > CACHE_MS) {
-    load().then(data => { store.set(CACHE_KEY, data); apply(data); }).catch(() => {});
-  }
+  let lastRefresh = Number(store.get(CACHE_KEY)?.at) || 0;
+  let refreshPending = false;
+  const refreshDownloads = () => {
+    if (document.hidden || refreshPending || Date.now() - lastRefresh < CACHE_MS) return;
+    refreshPending = true;
+    lastRefresh = Date.now();
+    load().then(data => { store.set(CACHE_KEY, data); apply(data); })
+      .catch(() => {}).finally(() => { refreshPending = false; });
+  };
+  apply(store.get(CACHE_KEY));
+  refreshDownloads();
+  setInterval(refreshDownloads, CACHE_MS);
+  window.addEventListener('focus', refreshDownloads);
+  document.addEventListener('visibilitychange', refreshDownloads);
 
   // Scroll progress and hero depth, one rAF per frame.
   const bar2 = document.getElementById('progress'), heroVisual = document.getElementById('hero-visual');
