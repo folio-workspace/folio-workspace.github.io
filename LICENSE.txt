@@ -1,0 +1,16 @@
+Folio Product License and End-User License Agreement
+Version 1.0 | December 5, 2026
+
+Copyright (c) 2026 Eugene Denteh. All rights reserved.
+
+1. Permission to use Folio. By accepting this agreement, you receive a nonexclusive license to install and use the Folio desktop application and its updates at no charge for personal, educational, research and commercial work. You may make backup copies for your own use. You may share links to official Folio downloads.
+
+2. Reserved rights. Folio's original software is proprietary. Except where applicable law or a separate license permits it, you may not sell, sublicense, redistribute, modify or reverse engineer the proprietary software. This agreement does not grant rights to use the Folio name or logo to suggest endorsement or affiliation.
+
+3. Your work. You retain your rights in the files and content you create or import. This agreement does not transfer ownership of that content. Optional online services may have separate terms.
+
+4. Third-party components. Bundled libraries, tools, models, fonts and templates are governed by their own licenses. Those licenses control their components and are available in the included notices or accompanying files. This agreement does not restrict rights those licenses grant.
+
+5. Installation and updates. Review and accept the agreement during installation and when installing an update. You may decline and cancel setup. You may stop using Folio and uninstall it at any time.
+
+6. Warranties and liability. To the extent permitted by applicable law, Folio is provided as is, without implied warranties of merchantability, fitness for a particular purpose or noninfringement. To the extent permitted by law, the copyright holder is not liable for indirect, incidental or consequential loss arising from use of Folio. Nothing in this agreement limits rights or remedies that cannot lawfully be waived.
