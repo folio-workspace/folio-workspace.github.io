@@ -5,7 +5,10 @@
   // existing installs automatically, so they would inflate the number.
   const INSTALLER = /^Folio(?:Offline)?Setup-[\d.]+-x64\.(?:exe|zip)$/i;
   const PRIMARY = /^FolioSetup-[\d.]+-x64\.(?:exe|zip)$/i;
-  const CACHE_KEY = 'folio-releases-v4';
+  // Keep historical installer downloads after old releases become private drafts.
+  const ARCHIVED_RELEASES = new Set([470555899,468776427,468329320,468252522,467451015,467113594,467074618,466648309,466542801,461845650,455317918,454603986]);
+  const ARCHIVED_INSTALLER_DOWNLOADS = 2;
+  const CACHE_KEY = 'folio-releases-v5';
   const CACHE_MS = 60 * 1000;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = motion.matches;
@@ -141,10 +144,10 @@
       const batch = await r.json(); releases.push(...batch);
       if (batch.length < 100) break;
     }
-    const published = releases.filter(r => !r.draft && !r.prerelease);
+    const published = releases.filter(r => !r.draft && !r.prerelease && !ARCHIVED_RELEASES.has(r.id));
     const latest = published.find(r => r.assets.some(a => PRIMARY.test(a.name)));
     const installer = latest?.assets.find(a => PRIMARY.test(a.name)) || latest?.assets.find(a => INSTALLER.test(a.name));
-    const downloads = published.reduce((sum, r) => sum + r.assets.filter(a => INSTALLER.test(a.name)).reduce((s, a) => s + a.download_count, 0), 0);
+    const downloads = published.reduce((sum, r) => sum + r.assets.filter(a => INSTALLER.test(a.name)).reduce((s, a) => s + a.download_count, 0), ARCHIVED_INSTALLER_DOWNLOADS);
     return {version: latest?.tag_name?.replace(/^v/, '') || null, date: latest?.published_at || null, installer: installer?.browser_download_url || null, downloads, at: Date.now()};
   };
   let lastRefresh = Number(store.get(CACHE_KEY)?.at) || 0;
