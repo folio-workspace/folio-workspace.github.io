@@ -6,9 +6,9 @@
   const INSTALLER = /^Folio(?:Offline)?Setup-[\d.]+-x64\.(?:exe|zip)$/i;
   const PRIMARY = /^FolioSetup-[\d.]+-x64\.(?:exe|zip)$/i;
   // Keep historical installer downloads after old releases become private drafts.
-  const ARCHIVED_RELEASES = new Set([470555899,468776427,468329320,468252522,467451015,467113594,467074618,466648309,466542801,461845650,455317918,454603986]);
-  const ARCHIVED_INSTALLER_DOWNLOADS = 2;
-  const CACHE_KEY = 'folio-releases-v5';
+  const ARCHIVED_RELEASES = new Set([470574327,470555899,468776427,468329320,468252522,467451015,467113594,467074618,466648309,466542801,461845650,455317918,454603986]);
+  const ARCHIVED_INSTALLER_DOWNLOADS = 6;
+  const CACHE_KEY = 'folio-releases-v6';
   const CACHE_MS = 60 * 1000;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = motion.matches;
